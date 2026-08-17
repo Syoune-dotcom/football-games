@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a08">
+<title>Football Games — Build Your XI</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/games.css">
+<link rel="stylesheet" href="css/squad.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <div id="toast-host"></div>
+
+  <!-- ============ HOME ============ -->
+  <section class="screen active" id="screen-home">
+    <div class="hero">
+      <h1 class="hero-title">FOOTBALL<br>GAMES</h1>
+      <span class="hero-sub">Build your XI. Beat your opponent.</span>
+    </div>
+
+    <div class="profiles-row">
+      <div class="profile-card panel">
+        <span class="badge">PLAYER 1</span>
+        <input id="p1-name" maxlength="16" placeholder="Player 1" autocomplete="off">
+        <div class="profile-stats">
+          <div class="pstat"><span class="k">COINS</span><span class="v gold" id="p1-coins">0</span></div>
+          <div class="pstat"><span class="k">SQUAD</span><span class="v" id="p1-squad-rating">—</span></div>
+          <div class="pstat"><span class="k">RECORD</span><span class="v" id="p1-stats">0 played</span></div>
+          <div class="pstat"><span class="k">TEAM</span><span class="v">XI / 11</span></div>
+        </div>
+      </div>
+      <div class="profile-card panel">
+        <span class="badge">PLAYER 2</span>
+        <input id="p2-name" maxlength="16" placeholder="Player 2" autocomplete="off">
+        <div class="profile-stats">
+          <div class="pstat"><span class="k">COINS</span><span class="v gold" id="p2-coins">0</span></div>
+          <div class="pstat"><span class="k">SQUAD</span><span class="v" id="p2-squad-rating">—</span></div>
+          <div class="pstat"><span class="k">RECORD</span><span class="v" id="p2-stats">0 played</span></div>
+          <div class="pstat"><span class="k">TEAM</span><span class="v">XI / 11</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">CHOOSE A GAME</div>
+    <div class="mode-grid">
+      <button class="mode-btn mazad-btn" data-mode="mazad">
+        <span><span class="m-icon">🔨</span></span>
+        <span style="flex:1"><span class="m-title">MAZAD</span><span class="m-sub">Live coin auction, position by position</span></span>
+        <span class="m-arrow">›</span>
+      </button>
+      <button class="mode-btn deal-btn" data-mode="deal">
+        <span><span class="m-icon">🎁</span></span>
+        <span style="flex:1"><span class="m-title">DEAL OR NO DEAL</span><span class="m-sub">Pick a box, keep or reject the player</span></span>
+        <span class="m-arrow">›</span>
+      </button>
+      <button class="mode-btn packat-btn" data-mode="packat">
+        <span><span class="m-icon">📦</span></span>
+        <span style="flex:1"><span class="m-title">PACKAT</span><span class="m-sub">Open the pack, choose 1 of 3 cards</span></span>
+        <span class="m-arrow">›</span>
+      </button>
+    </div>
+
+    <div class="menu-links">
+      <button class="btn btn-ghost" id="btn-mysquad">📋 My Squad</button>
+      <button class="btn btn-ghost" id="btn-howto">❓ How to Play</button>
+      <button class="btn btn-ghost" id="btn-settings">⚙️ Settings</button>
+      <button class="btn btn-ghost" id="btn-reset">🗑️ Reset Game</button>
+    </div>
+  </section>
+
+  <!-- ============ HUB ============ -->
+  <section class="screen" id="screen-hub">
+    <h2 id="hub-title" style="text-align:center;font-size:20px;">GAME HUB</h2>
+    <div class="panel" id="hub-summary"></div>
+    <button class="btn btn-green btn-wide btn-block" id="btn-hub-start">START ▶</button>
+  </section>
+
+  <!-- ============ GAME (deal / packat / mazad render here) ============ -->
+  <section class="screen" id="screen-game">
+    <div id="game-stage"></div>
+  </section>
+
+  <!-- ============ PASS PHONE ============ -->
+  <section class="screen" id="screen-pass">
+    <div class="pass-screen">
+      <div class="pass-icon">📱</div>
+      <h2>PASS THE PHONE</h2>
+      <p class="hint-text">Hand the device to <strong id="pass-next-name">Player 2</strong> to build their squad.</p>
+      <button class="btn btn-green btn-wide" id="btn-pass-ready">I'M READY</button>
+    </div>
+  </section>
+
+  <!-- ============ SQUADS OVERVIEW ============ -->
+  <section class="screen" id="screen-squads">
+    <h2 style="text-align:center;font-size:20px;">FULL SQUADS</h2>
+    <div id="squads-view"></div>
+    <button class="btn btn-gold btn-wide btn-block" id="btn-to-match">SIMULATE MATCH ⚽</button>
+  </section>
+
+  <!-- ============ FINAL MATCH ============ -->
+  <section class="screen" id="screen-match">
+    <h2 style="text-align:center;font-size:20px;">FINAL MATCH</h2>
+    <div id="match-setup"></div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="screen" id="screen-result">
+    <div id="result-view"></div>
+    <button class="btn btn-green btn-wide btn-block" id="btn-result-home">BACK TO HOME</button>
+  </section>
+
+  <!-- ============ OVERLAYS ============ -->
+  <div class="overlay" id="overlay-howto">
+    <div class="overlay-sheet">
+      <div class="overlay-head"><h3>How to Play</h3><button class="overlay-close" data-close="overlay-howto">✕</button></div>
+      <div class="howto-step"><b>1</b><span>Enter both player names on the home screen, then pick a game mode: Mazad, Deal or No Deal, or Packat.</span></div>
+      <div class="howto-step"><b>2</b><span>Every mode fills the same 11-position formation, one position at a time — GK, LB, CB, CB, RB, CM, CM, CAM, LW, ST, RW.</span></div>
+      <div class="howto-step"><b>3</b><span>Deal or No Deal: pick 1 of 4 boxes, then keep or reject the player revealed (2 attempts per position).</span></div>
+      <div class="howto-step"><b>4</b><span>Packat: open the pack and choose 1 of 3 revealed cards for that position.</span></div>
+      <div class="howto-step"><b>5</b><span>Mazad: both players bid coins live on the same footballer — highest bidder wins them for their squad.</span></div>
+      <div class="howto-step"><b>6</b><span>In Deal/Packat, Player 1 builds their full XI, then passes the phone to Player 2.</span></div>
+      <div class="howto-step"><b>7</b><span>Once both squads are complete, watch the simulated match. The winner earns +1000 coins, a draw pays +400 each.</span></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay-settings">
+    <div class="overlay-sheet">
+      <div class="overlay-head"><h3>Settings</h3><button class="overlay-close" data-close="overlay-settings">✕</button></div>
+      <div class="setting-row">
+        <span>Sound effects</span>
+        <label class="switch"><input type="checkbox" id="sound-toggle"><span class="slider"></span></label>
+      </div>
+      <p class="hint-text">Player names and coins are saved automatically on this device.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay-mysquad">
+    <div class="overlay-sheet">
+      <div class="overlay-head"><h3>My Squad</h3><button class="overlay-close" data-close="overlay-mysquad">✕</button></div>
+      <div id="mysquad-content"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay-reset">
+    <div class="overlay-sheet">
+      <div class="overlay-head"><h3>Reset Game</h3><button class="overlay-close" data-close="overlay-reset">✕</button></div>
+      <p class="hint-text">This clears both players' names, coins, and stats from this device. This can't be undone.</p>
+      <button class="btn btn-red btn-wide btn-block" id="btn-reset-confirm">RESET EVERYTHING</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/players.js"></script>
+<script src="js/squad.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/deal.js"></script>
+<script src="js/packat.js"></script>
+<script src="js/mazad.js"></script>
+<script src="js/match.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* ==========================================================
+   cards.css — football card component & rarities
+   ========================================================== */
+
+.fcard {
+  position: relative;
+  width: 168px;
+  border-radius: 18px;
+  padding: 12px 10px 14px;
+  background: linear-gradient(160deg, #17231b 0%, #0b120d 70%);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.45);
+  text-align: center;
+  overflow: hidden;
+  margin: 0 auto;
+}
+.fcard--sm { width: 118px; padding: 8px 6px 10px; border-radius: 12px; }
+.fcard--lg { width: 208px; padding: 16px 12px 18px; }
+
+.fcard-glow {
+  position: absolute; inset: -30%;
+  background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.18), transparent 60%);
+  pointer-events: none;
+}
+
+.fcard-top { display: flex; align-items: flex-start; justify-content: space-between; position: relative; z-index: 1; }
+.fcard-rating { font-family: var(--display-font); font-weight: 900; font-size: 26px; line-height: 1; color: var(--gold); text-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+.fcard--sm .fcard-rating { font-size: 19px; }
+.fcard-pos { font-family: var(--display-font); font-weight: 800; font-size: 12px; color: var(--text-dim); letter-spacing: 0.06em; margin-top: 4px; }
+
+.fcard-art { margin: 4px auto 2px; width: 70%; }
+.jersey-svg { width: 100%; display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.4)); }
+.jersey-num { font-family: var(--display-font); font-weight: 900; font-size: 26px; fill: #eafff0; }
+.jersey-init { font-family: var(--display-font); font-weight: 700; font-size: 10px; fill: rgba(255,255,255,0.7); letter-spacing: 1px; }
+
+.fcard-name { font-family: var(--display-font); font-weight: 800; font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.02em; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fcard--sm .fcard-name { font-size: 11px; }
+.fcard-rarity { font-size: 9.5px; letter-spacing: 0.14em; color: var(--text-faint); margin: 2px 0 8px; }
+
+.fcard-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 6px; font-size: 10.5px; color: var(--text-dim); border-top: 1px solid rgba(255,255,255,0.08); padding-top: 8px; }
+.fcard--sm .fcard-stats { display: none; }
+.fcard-stats b { color: var(--text); font-family: var(--display-font); }
+
+.fcard-source { margin-top: 8px; font-size: 9px; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* rarity theming */
+.fcard.rarity-bronze { border-color: rgba(205,127,50,0.5); }
+.fcard.rarity-bronze .fcard-rating { color: #e2a06a; }
+.fcard.rarity-silver { border-color: rgba(200,210,220,0.55); background: linear-gradient(160deg, #212a2c 0%, #0b0f10 70%); }
+.fcard.rarity-silver .fcard-rating { color: #d9e3ea; }
+.fcard.rarity-gold { border-color: rgba(242,182,50,0.6); background: linear-gradient(160deg, #241b0a 0%, #120c04 70%); box-shadow: 0 14px 30px rgba(242,182,50,0.15); }
+.fcard.rarity-icon { border-color: rgba(120,220,255,0.7); background: linear-gradient(160deg, #0c2230 0%, #050c10 70%); box-shadow: 0 0 0 1px rgba(120,220,255,0.25), 0 16px 34px rgba(80,200,255,0.2); }
+.fcard.rarity-icon .fcard-rating { color: #7fe3ff; }
+.fcard.rarity-icon .fcard-glow { background: radial-gradient(circle at 50% 0%, rgba(120,220,255,0.28), transparent 60%); }
+
+/* face-down card back (deal boxes / hidden) */
+.fcard--back { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, #0e1a12, #0e1a12 10px, #10201a 10px, #10201a 20px); border-style: dashed; }
+.fcard-back-inner { font-size: 30px; opacity: 0.5; }
+
+/* mini card used on the pitch */
+.mini-card {
+  display: flex; flex-direction: column; align-items: center;
+  background: linear-gradient(160deg, #17231b, #0b120d);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 6px 4px;
+  width: 100%;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+}
+.mini-card.rarity-icon { border-color: rgba(120,220,255,0.6); }
+.mini-card.rarity-gold { border-color: rgba(242,182,50,0.6); }
+.mini-rating { font-family: var(--display-font); font-weight: 900; font-size: 13px; color: var(--gold); }
+.mini-pos { font-size: 8px; color: var(--text-dim); letter-spacing: 0.08em; }
+.mini-name { font-size: 8.5px; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; margin-top: 2px; }
+.mini-card--empty { align-items: center; justify-content: center; opacity: 0.35; border-style: dashed; }
+.mini-card--empty span { font-size: 16px; }
